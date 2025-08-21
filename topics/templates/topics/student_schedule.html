@@ -1,0 +1,57 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Schedule</title>
+  <!-- CSS via Django static -->
+  <link rel="stylesheet" href="/static/topics/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- Left: Calendar -->
+    <aside class="calendar-card">
+      <div class="calendar-header">
+        <button id="prevMonth" aria-label="Previous month">&#8592;</button>
+        <div>
+          <div class="day-label" id="dayCounter"></div>
+          <div class="month-label"><span id="monthName"></span> <span id="yearNum"></span></div>
+        </div>
+        <button id="nextMonth" aria-label="Next month">&#8594;</button>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Calendar"></div>
+      <div class="legend">
+        <span class="dot past"></span> past / today
+        <span class="dot future"></span> future (locked)
+        <span class="dot has-topic"></span> has topics
+      </div>
+    </aside>
+
+    <!-- Right: Topics -->
+    <main class="content">
+      <h1>Today's Class Schedule</h1>
+      <div id="dateDisplay" class="date-display"></div>
+      <div id="topicsContainer" class="topics"></div>
+    </main>
+  </div>
+
+  <!-- Topic card template (used by JS) -->
+  <template id="topicCardTpl">
+    <div class="topic-card">
+      <div class="title-row">
+        <div class="topic-title"></div>
+      </div>
+      <div class="actions">
+        <button class="pill">Overview</button>
+        <button class="pill">Deep Dive</button>
+        <button class="pill">Pop Quiz</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="{% static 'topics/app.js' %}" defer></script>
+</body>
+</html>
